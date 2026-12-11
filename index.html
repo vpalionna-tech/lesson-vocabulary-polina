@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level Up English (A2 → B1) — Interactive Vocabulary Lesson</title>
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #263349;
+      --bg-elevated: #0b1222;
+      --border: #334155;
+      --border-light: #475569;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --violet: #8b5cf6;
+      --violet-hover: #7c3aed;
+      --violet-soft: rgba(139, 92, 246, 0.16);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.12), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.1), transparent 40%),
+                  var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Header & Progress */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-title p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .stat-pill .xp-val {
+      color: var(--amber);
+      font-weight: 800;
+    }
+
+    .stat-pill .mastered-val {
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 190px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--violet), var(--cyan), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .progress-pct {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+      min-width: 38px;
+      text-align: right;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-card-hover);
+      color: #fff;
+      border-color: var(--border-light);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--violet), #6d28d9);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shared Controls */
+    .panel-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .panel-header h2 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-header p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-top: 4px;
+    }
+
+    .controls-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .pill-btn.active {
+      background: var(--cyan-soft);
+      color: #67e8f9;
+      border-color: var(--cyan);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .seg-btn.active {
+      background: var(--violet);
+      color: #fff;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px 9px 38px;
+      font-size: 14px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--violet);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Badges */
+    .badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-a1 { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-a2 { background: rgba(6, 182, 212, 0.16); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.35); }
+    .badge-b1 { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.45); }
+    .badge-pos { background: rgba(148, 163, 184, 0.14); color: var(--text-soft); border: 1px solid var(--border); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet), #6d28d9);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      color: #fff;
+    }
+    .btn-cyan:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    .btn-emerald {
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border: 1px solid var(--emerald);
+    }
+    .btn-emerald:hover { background: var(--emerald); color: #052e16; }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      color: #fcd34d;
+      border: 1px solid var(--amber);
+    }
+    .btn-amber:hover { background: var(--amber); color: #271500; }
+
+    .btn-ghost {
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--border-light); color: #fff; }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* Tab 1: Vocabulary List View */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .vocab-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .vocab-card:hover {
+      border-color: var(--violet);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .vocab-card.is-mastered {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), var(--bg-card));
+    }
+
+    .vocab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .vocab-word {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .vocab-ua {
+      font-size: 18px;
+      font-weight: 600;
+      color: #67e8f9;
+    }
+
+    .vocab-example {
+      font-size: 15px;
+      color: var(--text-soft);
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--violet);
+      padding: 10px 12px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .vocab-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .master-toggle {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      background: var(--bg-elevated);
+      transition: var(--transition);
+    }
+
+    .master-toggle.mastered {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: #6ee7b7;
+    }
+
+    /* Tab 1: 3D Flashcard Mode */
+    .flashcard-stage {
+      max-width: 680px;
+      margin: 10px auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .fc-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .fc-scene {
+      width: 100%;
+      height: 340px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .fc-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .fc-face.fc-back {
+      transform: rotateY(180deg);
+      border-color: var(--cyan);
+      background: linear-gradient(160deg, #16243b, var(--bg-card));
+    }
+
+    .fc-word-lg {
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+      margin: 8px 0;
+    }
+
+    .fc-ua-lg {
+      font-size: 28px;
+      font-weight: 800;
+      color: #67e8f9;
+      margin: 12px 0;
+    }
+
+    .fc-example-lg {
+      font-size: 18px;
+      color: var(--text-soft);
+      max-width: 540px;
+      line-height: 1.5;
+    }
+
+    .fc-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .fc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    /* Tab 2: Spin & Speak */
+    .spin-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .spin-layout { grid-template-columns: 1fr; }
+    }
+
+    .wheel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+    }
+
+    .wheel-wrap {
+      position: relative;
+      width: min(360px, 82vw);
+      height: min(360px, 82vw);
+      display: grid;
+      place-items: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid var(--amber);
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+      z-index: 5;
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px var(--bg-elevated), 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .speak-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 390px;
+      justify-content: space-between;
+    }
+
+    .speak-word {
+      font-size: 30px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .prompt-box {
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .prompt-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #c4b5fd;
+      margin-bottom: 6px;
+    }
+
+    .prompt-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .timer-display {
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--cyan);
+    }
+
+    /* Tab 3: Match & Connect */
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .match-board { grid-template-columns: 1fr; }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .match-col-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .match-item {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 19px;
+      font-weight: 700;
+      text-align: left;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .match-item:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: var(--bg-card-hover);
+    }
+
+    .match-item.selected {
+      border-color: var(--violet);
+      background: var(--violet-soft);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+    }
+
+    .match-item.matched {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      cursor: default;
+    }
+
+    .match-item.wrong {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Tab 4 & 5: Quiz & Context Cards */
+    .challenge-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sentence-box {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: #fff;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 130px;
+      border-bottom: 3px dashed var(--cyan);
+      color: var(--cyan);
+      text-align: center;
+      padding: 0 8px;
+      font-weight: 800;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .option-btn {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--violet);
+      background: var(--bg-card-hover);
+    }
+
+    .option-btn.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: #fda4af;
+    }
+
+    .feedback-banner {
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-banner.show { display: block; }
+    .feedback-banner.ok { background: var(--emerald-soft); border: 1px solid var(--emerald); color: #6ee7b7; }
+    .feedback-banner.err { background: var(--rose-soft); border: 1px solid var(--rose); color: #fda4af; }
+
+    .quiz-dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-dot {
+      width: 28px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+    .q-dot.current { background: var(--violet); border-color: var(--violet); }
+    .q-dot.ok { background: var(--emerald); border-color: var(--emerald); }
+    .q-dot.err { background: var(--rose); border-color: var(--rose); }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--emerald);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: var(--shadow);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: 0.3s ease;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-icon">EN</div>
+          <div class="brand-title">
+            <h1>Level Up English: A2 → B1</h1>
+            <p>Interactive Tutoring Studio • 100 Essential Words &amp; Expressions</p>
+          </div>
+        </div>
+
+        <div class="hud">
+          <div class="stat-pill" title="Experience Points">
+            <span>⚡ XP:</span>
+            <span class="xp-val" id="xpDisplay">0</span>
+          </div>
+          <div class="stat-pill" title="Mastered Words">
+            <span>✅ Mastered:</span>
+            <span class="mastered-val" id="masteredDisplay">0 / 100</span>
+          </div>
+          <div class="progress-wrap" title="Overall Lesson Progress">
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-pct" id="progressPct">0%</span>
+          </div>
+          <button class="btn btn-ghost" id="resetProgressBtn" style="padding: 6px 12px; font-size: 13px;">Reset</button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Lesson Modules">
+        <button class="tab-btn active" data-tab="vault">📚 1. Vocabulary &amp; Flashcards</button>
+        <button class="tab-btn" data-tab="spin">🎡 2. Spin &amp; Speak</button>
+        <button class="tab-btn" data-tab="match">🔗 3. Match &amp; Connect</button>
+        <button class="tab-btn" data-tab="context">✍️ 4. Context Blanks</button>
+        <button class="tab-btn" data-tab="quiz">🏆 5. Boss Quiz</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: VOCABULARY VAULT & FLASHCARDS -->
+    <section id="tab-vault" class="tab-panel active">
+      <div class="panel-header">
+        <div>
+          <h2>Vocabulary Vault &amp; Flashcards <span style="color: var(--cyan); font-weight: 600;">(Словник та картки)</span></h2>
+          <p>Explore 100 teen-friendly words and B1 upgrades. Mark words as Mastered to earn XP!</p>
+        </div>
+        <div class="segmented" role="group" aria-label="View mode">
+          <button class="seg-btn active" id="viewListBtn">List View</button>
+          <button class="seg-btn" id="viewFlashBtn">3D Flashcards</button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="topic-pills" id="vaultTopicPills"></div>
+        <div class="filter-row">
+          <div class="segmented" id="vaultLevelFilter">
+            <button class="seg-btn active" data-level="all">All Levels</button>
+            <button class="seg-btn" data-level="core">A1–A2 Core</button>
+            <button class="seg-btn" data-level="B1">B1 Boost</button>
+          </div>
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="vocabSearch" placeholder="Search English, Ukrainian, or example..." />
+          </div>
+        </div>
+      </div>
+
+      <div id="vocabListContainer" class="vocab-grid"></div>
+
+      <div id="flashcardContainer" class="flashcard-stage" style="display: none;">
+        <div class="fc-meta">
+          <span id="fcCounter">Card 1 of 100</span>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-ghost" id="fcShuffleBtn" style="padding: 6px 12px; font-size: 13px;">🔀 Shuffle</button>
+          </div>
+        </div>
+
+        <div class="fc-scene" id="fcScene" tabindex="0" role="button" aria-label="Flip flashcard">
+          <div class="fc-card" id="fcCard">
+            <div class="fc-face fc-front">
+              <div class="badges" id="fcFrontBadges"></div>
+              <div>
+                <div class="fc-word-lg" id="fcWord">Word</div>
+                <p class="fc-example-lg" id="fcExample">Example sentence</p>
+              </div>
+              <div class="fc-hint">Click card to reveal Ukrainian translation ↻</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="badges" id="fcBackBadges"></div>
+              <div>
+                <div class="fc-ua-lg" id="fcUa">Переклад</div>
+                <p class="fc-example-lg" id="fcBackWord" style="color: var(--text-muted);"></p>
+              </div>
+              <div class="fc-hint">Click card to flip back ↻</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-actions">
+          <button class="btn btn-ghost" id="fcPrevBtn">← Prev</button>
+          <button class="btn btn-amber" id="fcLearningBtn">Still Learning</button>
+          <button class="btn btn-emerald" id="fcMasteredBtn">✓ Mastered (+10 XP)</button>
+          <button class="btn btn-ghost" id="fcNextBtn">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SPIN & SPEAK -->
+    <section id="tab-spin" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Spin &amp; Speak Challenge <span style="color: var(--cyan); font-weight: 600;">(Колесо слів для розмови)</span></h2>
+          <p>Spin the wheel to pick a random word, check the speaking prompt, and answer out loud with your tutor!</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="topic-pills" id="spinTopicPills"></div>
+        <div class="filter-row">
+          <label style="display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; cursor: pointer;">
+            <input type="checkbox" id="spinIncludeB1" checked style="width: 18px; height: 18px; accent-color: var(--violet);" />
+            Include B1 Boost words
+          </label>
+          <span style="font-size: 14px; color: var(--text-muted);" id="spinPoolCount">100 words in wheel pool</span>
+        </div>
+      </div>
+
+      <div class="spin-layout">
+        <div class="wheel-box">
+          <div class="wheel-wrap">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheelCanvas" width="380" height="380"></canvas>
+          </div>
+          <button class="btn btn-primary" id="spinBtn" style="width: 100%; max-width: 280px; font-size: 17px; padding: 13px 20px;">
+            🎡 Spin the Wheel!
+          </button>
+        </div>
+
+        <div class="speak-card">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+              <div class="badges" id="spinBadges"></div>
+              <span id="spinTopicTag" style="font-size: 13px; color: var(--text-muted); font-weight: 600;"></span>
+            </div>
+
+            <div class="speak-word" id="spinWord">Ready to spin?</div>
+            <div id="spinUaWrap" style="margin-top: 10px;">
+              <button class="btn btn-ghost" id="spinRevealUaBtn" style="padding: 6px 12px; font-size: 14px;">👀 Show Ukrainian Hint</button>
+              <div id="spinUaText" style="display: none; font-size: 20px; font-weight: 700; color: #67e8f9; margin-top: 6px;"></div>
+            </div>
+
+            <p class="vocab-example" id="spinExample" style="margin-top: 14px;">Spin the wheel to get a word, an example sentence, and a speaking question.</p>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-label">💬 Speaking Prompt</div>
+            <div class="prompt-text" id="spinPrompt">Click "Spin the Wheel!" to start your speaking challenge.</div>
+          </div>
+
+          <div class="timer-row">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="font-size: 14px; color: var(--text-muted); font-weight: 600;">Speaking Timer:</span>
+              <span class="timer-display" id="timerDisplay">00:45</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-ghost" id="timerStartBtn" style="padding: 6px 12px; font-size: 13px;">Start</button>
+              <button class="btn btn-ghost" id="timerResetBtn" style="padding: 6px 12px; font-size: 13px;">Reset</button>
+            </div>
+          </div>
+
+          <button class="btn btn-emerald" id="spinCompleteBtn" disabled style="width: 100%; font-size: 16px;">
+            ✅ Completed Speaking (+15 XP)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MATCH & CONNECT -->
+    <section id="tab-match" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Match &amp; Connect <span style="color: var(--cyan); font-weight: 600;">(Знайди пару)</span></h2>
+          <p>Click an English word on the left, then click its Ukrainian translation on the right.</p>
+        </div>
+        <button class="btn btn-cyan" id="matchNewRoundBtn">🔄 New Round (6 Pairs)</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="topic-pills" id="matchTopicPills"></div>
+        <div class="filter-row">
+          <span style="font-size: 15px; font-weight: 600;" id="matchStatus">Matched: 0 / 6 • Mistakes: 0</span>
+          <span style="font-size: 14px; color: var(--emerald); font-weight: 700;" id="matchBonusMsg"></span>
+        </div>
+      </div>
+
+      <div class="match-board">
+        <div class="match-col">
+          <div class="match-col-title">English</div>
+          <div id="matchLeftCol" class="match-col"></div>
+        </div>
+        <div class="match-col">
+          <div class="match-col-title">Українська</div>
+          <div id="matchRightCol" class="match-col"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CONTEXT & FILL-IN-THE-BLANK -->
+    <section id="tab-context" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Context &amp; Fill-in-the-Blank <span style="color: var(--cyan); font-weight: 600;">(Контекст і речення)</span></h2>
+          <p>Choose the best word or phrase to complete the sentence naturally.</p>
+        </div>
+        <button class="btn btn-cyan" id="ctxNewSetBtn">🔄 New Set</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="topic-pills" id="ctxTopicPills"></div>
+      </div>
+
+      <div class="challenge-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <span style="font-size: 14px; font-weight: 700; color: var(--text-muted);" id="ctxProgress">Sentence 1 of 8</span>
+          <button class="btn btn-ghost" id="ctxHintBtn" style="padding: 6px 12px; font-size: 13px;">💡 Show Ukrainian Hint</button>
+        </div>
+
+        <div id="ctxHintBox" style="display: none; font-size: 16px; color: #67e8f9; font-weight: 600;"></div>
+
+        <div class="sentence-box" id="ctxSentence">Loading...</div>
+
+        <div class="options-grid" id="ctxOptions"></div>
+
+        <div class="feedback-banner" id="ctxFeedback"></div>
+
+        <div style="display: flex; justify-content: flex-end;">
+          <button class="btn btn-primary" id="ctxNextBtn" style="display: none;">Next Sentence →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BOSS QUIZ -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Boss Quiz Challenge <span style="color: var(--cyan); font-weight: 600;">(Міні-вікторина)</span></h2>
+          <p>Test your speed and memory across 10 mixed questions (EN → UA and UA → EN).</p>
+        </div>
+        <button class="btn btn-primary" id="quizRestartBtn">🚀 Start New 10-Question Quiz</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="topic-pills" id="quizTopicPills"></div>
+      </div>
+
+      <div class="challenge-card" id="quizCard">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div class="quiz-dots" id="quizDots"></div>
+          <span style="font-size: 14px; font-weight: 700; color: var(--amber);" id="quizScoreLabel">Score: 0 / 10</span>
+        </div>
+
+        <div id="quizBody">
+          <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 700; margin-bottom: 8px;" id="quizDirection">Translate to Ukrainian</div>
+          <div style="font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 8px;" id="quizPrompt">Word</div>
+          <div class="badges" id="quizBadges" style="margin-bottom: 18px;"></div>
+          <div class="options-grid" id="quizOptions"></div>
+          <div class="feedback-banner" id="quizFeedback" style="margin-top: 16px;"></div>
+          <div style="display: flex; justify-content: flex-end; margin-top: 14px;">
+            <button class="btn btn-primary" id="quizNextBtn" style="display: none;">Next Question →</button>
+          </div>
+        </div>
+
+        <div id="quizSummary" style="display: none; text-align: center; padding: 16px 0;">
+          <div style="font-size: 48px; margin-bottom: 10px;">🏆</div>
+          <h3 style="font-size: 26px; font-weight: 800; margin-bottom: 8px;" id="quizFinalTitle">Awesome Job!</h3>
+          <p style="font-size: 18px; color: var(--text-soft); margin-bottom: 20px;" id="quizFinalStats"></p>
+          <button class="btn btn-primary" id="quizPlayAgainBtn">Play Another Round</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">+10 XP!</div>
+
+  <script>
+    const TOPICS = [
+      { id: "social", name: "Social Life & Feelings", icon: "💬" },
+      { id: "digital", name: "Digital World & Tech", icon: "📱" },
+      { id: "school", name: "School & Ambitions", icon: "🎓" },
+      { id: "city", name: "City & Adventures", icon: "🌆" },
+      { id: "food", name: "Food, Café & Shopping", icon: "🧋" },
+      { id: "idioms", name: "Idioms & Phrasal Verbs", icon: "✨" }
+    ];
+
+    const VOCAB = [
+      // 1. SOCIAL LIFE, FRIENDS & FEELINGS (17 items)
+      { id: 1, topic: "social", word: "reliable", pos: "Adjective", level: "B1", ua: "надійний", ex: "My best friend is super reliable; she always keeps my secrets.", prompt: "Who is the most reliable person in your life, and why?" },
+      { id: 2, topic: "social", word: "jealous", pos: "Adjective", level: "A2", ua: "ревнивий / заздрісний", ex: "Don't be jealous of her new phone — yours works great too.", prompt: "When do teenagers usually feel jealous? How can you handle it?" },
+      { id: 3, topic: "social", word: "supportive", pos: "Adjective", level: "B1", ua: "той, що підтримує / чуйний", ex: "My parents were really supportive when I started art classes.", prompt: "How can a friend be supportive before a difficult test?" },
+      { id: 4, topic: "social", word: "overwhelmed", pos: "Adjective", level: "B1", ua: "перевантажений / приголомшений", ex: "I felt overwhelmed when I had three exams in one week.", prompt: "What do you do to relax when you feel overwhelmed?" },
+      { id: 5, topic: "social", word: "embarrassed", pos: "Adjective", level: "A2", ua: "збентежений / засоромлений", ex: "I was so embarrassed when I tripped in the school hallway.", prompt: "Tell a funny story about a time someone felt embarrassed." },
+      { id: 6, topic: "social", word: "confident", pos: "Adjective", level: "A2", ua: "впевнений у собі", ex: "She sounded very confident during her English presentation.", prompt: "What helps you feel more confident when speaking English?" },
+      { id: 7, topic: "social", word: "to trust", pos: "Verb", level: "A2", ua: "довіряти", ex: "It takes time to trust someone new at school.", prompt: "Why is it important to trust your close friends?" },
+      { id: 8, topic: "social", word: "to argue", pos: "Verb", level: "A2", ua: "сперечатися / сваритися", ex: "My brother and I sometimes argue about who gets the TV remote.", prompt: "What do friends or siblings usually argue about?" },
+      { id: 9, topic: "social", word: "to apologize", pos: "Verb", level: "B1", ua: "вибачатися", ex: "He texted me to apologize for being thirty minutes late.", prompt: "Is it easy or hard to apologize first after an argument?" },
+      { id: 10, topic: "social", word: "mood", pos: "Noun", level: "A2", ua: "настрій", ex: "Listening to my favorite playlist always puts me in a good mood.", prompt: "What music or activity puts you in a great mood?" },
+      { id: 11, topic: "social", word: "friendship", pos: "Noun", level: "A2", ua: "дружба", ex: "Real friendship means laughing together even on boring days.", prompt: "What are the three most important things in a friendship?" },
+      { id: 12, topic: "social", word: "polite", pos: "Adjective", level: "A1", ua: "ввічливий", ex: "It is polite to say 'thank you' to the bus driver.", prompt: "Give two examples of polite behavior in Ukraine." },
+      { id: 13, topic: "social", word: "cheerful", pos: "Adjective", level: "B1", ua: "життєрадісний / веселий", ex: "Olena is always cheerful, even on Monday mornings!", prompt: "Do you know anyone who is always cheerful? Describe them." },
+      { id: 14, topic: "social", word: "lonely", pos: "Adjective", level: "A2", ua: "самотній", ex: "I felt a bit lonely when my best friend went away for summer camp.", prompt: "What can you do if you feel lonely at home?" },
+      { id: 15, topic: "social", word: "to encourage", pos: "Verb", level: "B1", ua: "підбадьорювати / заохочувати", ex: "Our coach always encourages us to keep trying.", prompt: "How do you encourage a friend who feels sad?" },
+      { id: 16, topic: "social", word: "honestly", pos: "Adverb", level: "B1", ua: "чесно кажучи", ex: "Honestly, I prefer staying home with a book over going to a loud party.", prompt: "Finish the sentence: 'Honestly, my favorite weekend plan is...'" },
+      { id: 17, topic: "social", word: "kind", pos: "Adjective", level: "A1", ua: "добрий", ex: "Thank you for helping me carry my bags — that's very kind of you.", prompt: "What is the kindest thing someone did for you recently?" },
+
+      // 2. DIGITAL WORLD, SOCIAL MEDIA & TECH (17 items)
+      { id: 18, topic: "digital", word: "to upload", pos: "Verb", level: "A2", ua: "завантажувати (в мережу)", ex: "I want to upload this dance video to TikTok tonight.", prompt: "What kind of photos or videos do teens love to upload?" },
+      { id: 19, topic: "digital", word: "to download", pos: "Verb", level: "A1", ua: "завантажувати (на пристрій)", ex: "You should download this app to practice English words.", prompt: "What was the last app you decided to download?" },
+      { id: 20, topic: "digital", word: "notification", pos: "Noun", level: "B1", ua: "сповіщення", ex: "I turned off every notification so I could finish my homework.", prompt: "How many notifications do you get in an hour?" },
+      { id: 21, topic: "digital", word: "password", pos: "Noun", level: "A2", ua: "пароль", ex: "Never share your password with anyone, not even online friends.", prompt: "What makes a strong and safe password?" },
+      { id: 22, topic: "digital", word: "privacy", pos: "Noun", level: "B1", ua: "приватність / конфіденційність", ex: "Check your privacy settings so strangers cannot see your profile.", prompt: "Why is online privacy important for teenagers?" },
+      { id: 23, topic: "digital", word: "to scroll", pos: "Verb", level: "B1", ua: "гортати / скролити", ex: "I accidentally spent an hour scrolling through funny cat reels.", prompt: "Do you ever scroll on your phone before sleeping? For how long?" },
+      { id: 24, topic: "digital", word: "screen time", pos: "Noun", level: "B1", ua: "екранний час", ex: "My phone told me my screen time went down by 20% this week!", prompt: "What is a healthy amount of screen time per day?" },
+      { id: 25, topic: "digital", word: "charger", pos: "Noun", level: "A2", ua: "зарядний пристрій", ex: "Can I borrow your charger? My battery is at 3%!", prompt: "What happens when you forget your charger at home?" },
+      { id: 26, topic: "digital", word: "headphones", pos: "Noun", level: "A1", ua: "навушники", ex: "I always wear headphones on the way to school.", prompt: "Do you prefer big headphones or small earbuds?" },
+      { id: 27, topic: "digital", word: "to stream", pos: "Verb", level: "B1", ua: "стрімити / дивитися онлайн", ex: "We are going to stream a new movie together on Friday night.", prompt: "What series or music do you like to stream?" },
+      { id: 28, topic: "digital", word: "to comment", pos: "Verb", level: "A2", ua: "коментувати", ex: "Lots of people commented on her amazing drawing.", prompt: "Do you usually leave comments on posts or just like them?" },
+      { id: 29, topic: "digital", word: "follower", pos: "Noun", level: "A2", ua: "підписник", ex: "She gained fifty new followers after posting her travel vlog.", prompt: "Why do some teens care so much about follower counts?" },
+      { id: 30, topic: "digital", word: "to delete", pos: "Verb", level: "A2", ua: "видаляти", ex: "I had to delete old photos because my phone storage was full.", prompt: "When do you delete apps from your phone?" },
+      { id: 31, topic: "digital", word: "viral", pos: "Adjective", level: "B1", ua: "вірусний (популярний)", ex: "That funny puppy video went viral in just two days.", prompt: "Tell me about a viral video or trend you saw recently." },
+      { id: 32, topic: "digital", word: "device", pos: "Noun", level: "B1", ua: "пристрій / гаджет", ex: "A laptop is my favorite device for studying and editing.", prompt: "Which device do you use most: phone, tablet, or laptop?" },
+      { id: 33, topic: "digital", word: "Wi-Fi connection", pos: "Noun", level: "A2", ua: "Wi-Fi з'єднання", ex: "Sorry, my video froze because the Wi-Fi connection is weak.", prompt: "What is the most annoying thing about a slow Wi-Fi connection?" },
+      { id: 34, topic: "digital", word: "to reply", pos: "Verb", level: "A2", ua: "відповідати (на повідомлення)", ex: "I'll reply to your message as soon as class finishes.", prompt: "Do you reply to messages immediately or later?" },
+
+      // 3. SCHOOL, STUDY & FUTURE AMBITIONS (17 items)
+      { id: 35, topic: "school", word: "subject", pos: "Noun", level: "A1", ua: "шкільний предмет", ex: "My favorite school subject is English, and I also like biology.", prompt: "What is your favorite subject and why?" },
+      { id: 36, topic: "school", word: "schedule", pos: "Noun", level: "A2", ua: "розклад", ex: "I checked my schedule and saw we have two math lessons today.", prompt: "What does your ideal school schedule look like?" },
+      { id: 37, topic: "school", word: "to improve", pos: "Verb", level: "A2", ua: "покращувати(ся)", ex: "Reading short stories helps me improve my vocabulary.", prompt: "What skill do you want to improve this year?" },
+      { id: 38, topic: "school", word: "assignment", pos: "Noun", level: "B1", ua: "завдання / домашня робота", ex: "We have a group assignment about climate change due on Friday.", prompt: "Do you prefer solo assignments or group projects?" },
+      { id: 39, topic: "school", word: "to concentrate", pos: "Verb", level: "B1", ua: "зосереджуватися", ex: "It's hard to concentrate when people are talking loudly.", prompt: "What helps you concentrate when you study?" },
+      { id: 40, topic: "school", word: "grade", pos: "Noun", level: "A2", ua: "оцінка / клас", ex: "I got a really good grade on my history test!", prompt: "Do grades motivate you, or do they cause stress?" },
+      { id: 41, topic: "school", word: "to prepare", pos: "Verb", level: "A2", ua: "готуватися", ex: "Let's prepare some flashcards for tomorrow's quiz.", prompt: "How do you usually prepare for an important test?" },
+      { id: 42, topic: "school", word: "ambition", pos: "Noun", level: "B1", ua: "амбіція / прагнення", ex: "Her biggest ambition is to become a graphic designer.", prompt: "What is one big ambition you have for your future?" },
+      { id: 43, topic: "school", word: "creative", pos: "Adjective", level: "A2", ua: "креативний / творчий", ex: "You need creative ideas to design a cool poster.", prompt: "In what ways are you a creative person?" },
+      { id: 44, topic: "school", word: "curious", pos: "Adjective", level: "B1", ua: "допитливий / цікавий", ex: "I'm curious about how AI apps actually work.", prompt: "What topic are you most curious to learn more about?" },
+      { id: 45, topic: "school", word: "to achieve", pos: "Verb", level: "B1", ua: "досягати (мети)", ex: "With daily practice, you can achieve your B1 English goal.", prompt: "What goal would you love to achieve before you turn 16?" },
+      { id: 46, topic: "school", word: "mistake", pos: "Noun", level: "A1", ua: "помилка", ex: "Making a mistake is completely normal when you learn a language.", prompt: "Why shouldn't students be afraid of making mistakes?" },
+      { id: 47, topic: "school", word: "to revise", pos: "Verb", level: "B1", ua: "повторювати (матеріал)", ex: "I need to revise irregular verbs tonight.", prompt: "When is the best time of day for you to revise?" },
+      { id: 48, topic: "school", word: "fluent", pos: "Adjective", level: "B1", ua: "вільний (про мову)", ex: "My goal is to become fluent in English so I can travel anywhere.", prompt: "Which languages would you like to be fluent in?" },
+      { id: 49, topic: "school", word: "break", pos: "Noun", level: "A1", ua: "перерва", ex: "During the break, we always grab snacks and chat.", prompt: "What do you usually do during school breaks?" },
+      { id: 50, topic: "school", word: "organized", pos: "Adjective", level: "B1", ua: "організований", ex: "Using a planner keeps me organized during busy weeks.", prompt: "Are you an organized student, or is your desk a bit messy?" },
+      { id: 51, topic: "school", word: "skill", pos: "Noun", level: "A2", ua: "навичка / вміння", ex: "Speaking in front of a class is a useful skill.", prompt: "What is a new skill you would like to learn?" },
+
+      // 4. CITY, TRAVEL & EVERYDAY ADVENTURES (16 items)
+      { id: 52, topic: "city", word: "neighborhood", pos: "Noun", level: "B1", ua: "район / сусідство", ex: "There is a cozy park and a bakery in my neighborhood.", prompt: "Describe your favorite spot in your neighborhood." },
+      { id: 53, topic: "city", word: "public transport", pos: "Noun", level: "A2", ua: "громадський транспорт", ex: "Taking public transport is much cheaper than calling a taxi.", prompt: "Do you prefer buses, trams, or the metro?" },
+      { id: 54, topic: "city", word: "crowded", pos: "Adjective", level: "A2", ua: "переповнений / людний", ex: "The city center is always crowded on Saturday afternoons.", prompt: "Do you like crowded places or quiet streets?" },
+      { id: 55, topic: "city", word: "to explore", pos: "Verb", level: "B1", ua: "досліджувати / вивчати", ex: "When we visit a new city, we love to explore small streets.", prompt: "Which country or city would you love to explore?" },
+      { id: 56, topic: "city", word: "directions", pos: "Noun", level: "A2", ua: "маршрут / напрямки", ex: "We used Google Maps to get directions to the museum.", prompt: "Have you ever helped a tourist with directions?" },
+      { id: 57, topic: "city", word: "to get lost", pos: "Verb", level: "A2", ua: "загубитися", ex: "My phone died, so we got lost on the way to the station!", prompt: "What should you do if you get lost in a new city?" },
+      { id: 58, topic: "city", word: "traffic jam", pos: "Noun", level: "A2", ua: "затор на дорозі", ex: "We were stuck in a traffic jam for forty minutes.", prompt: "What do you do to pass the time in a traffic jam?" },
+      { id: 59, topic: "city", word: "souvenir", pos: "Noun", level: "A2", ua: "сувенір", ex: "I always buy a cute magnet as a souvenir when I travel.", prompt: "What is the best souvenir you have ever bought or received?" },
+      { id: 60, topic: "city", word: "scenery", pos: "Noun", level: "B1", ua: "краєвид / пейзаж", ex: "The mountain scenery from the train window was breathtaking.", prompt: "Do you prefer sea scenery or mountain scenery?" },
+      { id: 61, topic: "city", word: "suitcase", pos: "Noun", level: "A1", ua: "валіза", ex: "Pack your suitcase tonight so we don't rush tomorrow morning.", prompt: "What three things do you always pack in your suitcase?" },
+      { id: 62, topic: "city", word: "adventure", pos: "Noun", level: "A2", ua: "пригода", ex: "Cycling to the lake with friends felt like a real adventure.", prompt: "Describe a fun adventure you had with friends or family." },
+      { id: 63, topic: "city", word: "convenient", pos: "Adjective", level: "B1", ua: "зручний", ex: "Living near a supermarket is super convenient.", prompt: "What makes a city convenient for teenagers?" },
+      { id: 64, topic: "city", word: "to book", pos: "Verb", level: "A2", ua: "бронювати", ex: "Let's book our train tickets online before they sell out.", prompt: "What things do people usually book before a trip?" },
+      { id: 65, topic: "city", word: "crosswalk", pos: "Noun", level: "A2", ua: "пішохідний перехід", ex: "Always look both ways before using the crosswalk.", prompt: "Is traffic in your city busy or calm?" },
+      { id: 66, topic: "city", word: "memorable", pos: "Adjective", level: "B1", ua: "незабутній / пам'ятний", ex: "Watching the sunset by the river was a memorable moment.", prompt: "Tell me about one memorable day from your last summer." },
+      { id: 67, topic: "city", word: "ticket", pos: "Noun", level: "A1", ua: "квиток", ex: "Keep your concert ticket safe on your phone.", prompt: "Do you prefer paper tickets or digital tickets?" },
+
+      // 5. FOOD, CAFÉ CULTURE & SHOPPING (16 items)
+      { id: 68, topic: "food", word: "delicious", pos: "Adjective", level: "A1", ua: "дуже смачний", ex: "This strawberry milkshake is absolutely delicious!", prompt: "What is the most delicious dessert you have ever tried?" },
+      { id: 69, topic: "food", word: "spicy", pos: "Adjective", level: "A2", ua: "гострий", ex: "I can't eat very spicy noodles — my mouth burns!", prompt: "Do you like spicy food, or do you prefer mild flavors?" },
+      { id: 70, topic: "food", word: "to order", pos: "Verb", level: "A2", ua: "замовляти", ex: "Can we order a large pizza and share it?", prompt: "What do you usually order at your favorite café?" },
+      { id: 71, topic: "food", word: "receipt", pos: "Noun", level: "B1", ua: "чек", ex: "Keep the receipt in case you want to return the jacket.", prompt: "Why is it smart to keep a receipt after shopping?" },
+      { id: 72, topic: "food", word: "discount", pos: "Noun", level: "A2", ua: "знижка", ex: "There is a 30% student discount on these sneakers!", prompt: "Do you wait for discounts before buying clothes?" },
+      { id: 73, topic: "food", word: "to afford", pos: "Verb", level: "B1", ua: "дозволити собі (фінансово)", ex: "I'm saving my pocket money because I can't afford those headphones yet.", prompt: "What is something cool you are saving up to afford?" },
+      { id: 74, topic: "food", word: "bargain", pos: "Noun", level: "B1", ua: "вигідна покупка", ex: "Finding this vintage hoodie for 200 hryvnias was a real bargain!", prompt: "Have you ever found a great bargain while shopping?" },
+      { id: 75, topic: "food", word: "cozy", pos: "Adjective", level: "B1", ua: "затишний", ex: "That little café with fairy lights looks so cozy.", prompt: "What makes a café or bedroom feel cozy to you?" },
+      { id: 76, topic: "food", word: "to try on", pos: "Phrasal Verb", level: "A2", ua: "приміряти", ex: "I want to try on these jeans to see if they fit.", prompt: "Do you like to try on clothes in stores, or shop online?" },
+      { id: 77, topic: "food", word: "cashier", pos: "Noun", level: "A2", ua: "касир", ex: "The friendly cashier gave me a paper bag for my snacks.", prompt: "Do you prefer talking to a cashier or using self-checkout?" },
+      { id: 78, topic: "food", word: "takeaway", pos: "Noun", level: "B1", ua: "їжа з собою (на винос)", ex: "We didn't have time to sit, so we got takeaway coffee.", prompt: "When do people usually get takeaway food?" },
+      { id: 79, topic: "food", word: "tasty", pos: "Adjective", level: "A2", ua: "смачний", ex: "My grandma makes the most tasty syrnyky in the world.", prompt: "What is a tasty Ukrainian dish you'd recommend to a foreigner?" },
+      { id: 80, topic: "food", word: "trendy", pos: "Adjective", level: "B1", ua: "модний / стильний", ex: "Oversized hoodies are really trendy right now.", prompt: "How would you describe your personal clothing style?" },
+      { id: 81, topic: "food", word: "menu", pos: "Noun", level: "A1", ua: "меню", ex: "Let's check the dessert menu before we decide.", prompt: "What catches your eye first when you open a café menu?" },
+      { id: 82, topic: "food", word: "size", pos: "Noun", level: "A1", ua: "розмір", ex: "Excuse me, do you have this T-shirt in a medium size?", prompt: "Is it easy to pick the right size when shopping online?" },
+      { id: 83, topic: "food", word: "sweet tooth", pos: "Idiom/Slang", level: "B1", ua: "ласун / любов до солодкого", ex: "I definitely have a sweet tooth — I can never say no to chocolate.", prompt: "Do you have a sweet tooth, or do you prefer salty snacks?" },
+
+      // 6. TEEN IDIOMS, PHRASAL VERBS & EVERYDAY EXPRESSIONS (17 items)
+      { id: 84, topic: "idioms", word: "to hang out", pos: "Phrasal Verb", level: "A2", ua: "проводити час разом / тусити", ex: "Let's hang out at the mall after school on Friday.", prompt: "Where do you and your friends like to hang out?" },
+      { id: 85, topic: "idioms", word: "to figure out", pos: "Phrasal Verb", level: "B1", ua: "розібратися / зрозуміти", ex: "It took me ten minutes to figure out this math puzzle.", prompt: "How do you figure out a problem when you feel stuck?" },
+      { id: 86, topic: "idioms", word: "to give up", pos: "Phrasal Verb", level: "A2", ua: "здаватися / кидати справу", ex: "Don't give up on English — you're getting better every week!", prompt: "Tell me about something hard you didn't give up on." },
+      { id: 87, topic: "idioms", word: "to look forward to", pos: "Phrasal Verb", level: "B1", ua: "з нетерпінням чекати на", ex: "I'm really looking forward to the winter holidays!", prompt: "What event are you looking forward to right now?" },
+      { id: 88, topic: "idioms", word: "piece of cake", pos: "Idiom/Slang", level: "B1", ua: "простіше простого / раз плюнути", ex: "That grammar exercise was a piece of cake!", prompt: "What school task or hobby is a piece of cake for you?" },
+      { id: 89, topic: "idioms", word: "under the weather", pos: "Idiom/Slang", level: "B1", ua: "погано почуватися / прихворіти", ex: "I'm feeling a bit under the weather today, so I'll drink hot tea.", prompt: "What do you do when you feel under the weather?" },
+      { id: 90, topic: "idioms", word: "on the same page", pos: "Idiom/Slang", level: "B1", ua: "на одній хвилі / мати спільну думку", ex: "Let's check our notes so we're on the same page for the project.", prompt: "Why is it helpful to be on the same page in a group project?" },
+      { id: 91, topic: "idioms", word: "to catch up", pos: "Phrasal Verb", level: "B1", ua: "надолужити / потеревенити про новини", ex: "We haven't talked in weeks — let's grab tea and catch up!", prompt: "Who is a friend you want to catch up with soon?" },
+      { id: 92, topic: "idioms", word: "to get along with", pos: "Phrasal Verb", level: "B1", ua: "ладнати з кимось", ex: "I get along really well with my cousin.", prompt: "What kind of people do you get along with easily?" },
+      { id: 93, topic: "idioms", word: "to chill out", pos: "Phrasal Verb", level: "A2", ua: "розслабитися / відпочити", ex: "After a long week, I just want to chill out and watch movies.", prompt: "How do you like to chill out on Sunday?" },
+      { id: 94, topic: "idioms", word: "to run out of", pos: "Phrasal Verb", level: "B1", ua: "закінчитися (про запаси)", ex: "Oh no, we ran out of milk for our cereal!", prompt: "What is the worst thing to run out of during an exam?" },
+      { id: 95, topic: "idioms", word: "by the way", pos: "Idiom/Slang", level: "A2", ua: "до речі", ex: "By the way, did you see the new trailer yesterday?", prompt: "Use 'by the way' in a sentence to change the topic!" },
+      { id: 96, topic: "idioms", word: "no worries", pos: "Idiom/Slang", level: "A2", ua: "без проблем / не хвилюйся", ex: "'Sorry I'm late!' — 'No worries, I just got here too.'", prompt: "When do people say 'No worries' in everyday English?" },
+      { id: 97, topic: "idioms", word: "to make up one's mind", pos: "Idiom/Slang", level: "B1", ua: "вирішити / визначитися", ex: "There are so many flavors that I can't make up my mind!", prompt: "Are you quick to make up your mind, or do you take your time?" },
+      { id: 98, topic: "idioms", word: "to look up", pos: "Phrasal Verb", level: "A2", ua: "шукати інформацію (у словнику/мережі)", ex: "If you don't know a word, look it up in the vault!", prompt: "What was the last thing you had to look up online?" },
+      { id: 99, topic: "idioms", word: "to cheer up", pos: "Phrasal Verb", level: "B1", ua: "підбадьоритися / розвеселити", ex: "She bought me iced tea to cheer me up after a tough day.", prompt: "What always cheers you up when you're tired?" },
+      { id: 100, topic: "idioms", word: "it depends", pos: "Idiom/Slang", level: "A2", ua: "це залежить (від ситуації)", ex: "'Do you like waking up early?' — 'It depends on the weather!'", prompt: "Answer this question starting with 'It depends...': Do you prefer summer or winter?" }
+    ];
+
+    // App State
+    const STORAGE_KEY = "levelup_en_ua_lesson_v1";
+    let state = {
+      xp: 0,
+      masteredIds: [],
+      awardedSpeakIds: [],
+      activeTab: "vault",
+      vaultTopic: "all",
+      vaultLevel: "all",
+      vaultSearch: "",
+      vaultView: "list",
+      fcIndex: 0,
+      fcOrder: [],
+      spinTopic: "all",
+      spinIncludeB1: true,
+      currentSpinItem: null,
+      matchTopic: "all",
+      ctxTopic: "all",
+      quizTopic: "all"
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.xp = Number(parsed.xp) || 0;
+          state.masteredIds = Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [];
+          state.awardedSpeakIds = Array.isArray(parsed.awardedSpeakIds) ? parsed.awardedSpeakIds : [];
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          masteredIds: state.masteredIds,
+          awardedSpeakIds: state.awardedSpeakIds
+        }));
+      } catch (e) {}
+    }
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function addXP(amount, label) {
+      state.xp += amount;
+      saveState();
+      updateHUD();
+      showToast(`+${amount} XP${label ? " • " + label : ""}!`);
+    }
+
+    function updateHUD() {
+      document.getElementById("xpDisplay").textContent = state.xp;
+      const mCount = state.masteredIds.length;
+      document.getElementById("masteredDisplay").textContent = `${mCount} / ${VOCAB.length}`;
+      const pct = Math.min(100, Math.round(((mCount / VOCAB.length) * 60) + (Math.min(state.xp, 400) / 400) * 40));
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+    }
+
+    // Helpers
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function levelBadgeClass(lvl) {
+      if (lvl === "A1") return "badge-a1";
+      if (lvl === "A2") return "badge-a2";
+      return "badge-b1";
+    }
+
+    function topicName(id) {
+      const t = TOPICS.find(x => x.id === id);
+      return t ? `${t.icon} ${t.name}` : id;
+    }
+
+    function shuffleArr(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderTopicPills(containerId, currentTopic, onSelect) {
+      const el = document.getElementById(containerId);
+      const allBtn = `<button class="pill-btn ${currentTopic === "all" ? "active" : ""}" data-topic="all">🌟 All Topics</button>`;
+      const topicBtns = TOPICS.map(t =>
+        `<button class="pill-btn ${currentTopic === t.id ? "active" : ""}" data-topic="${t.id}">${t.icon} ${escapeHtml(t.name)}</button>`
+      ).join("");
+      el.innerHTML = allBtn + topicBtns;
+      el.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => onSelect(btn.dataset.topic));
+      });
+    }
+
+    // Tab Navigation
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        state.activeTab = target;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${target}`));
+        if (target === "spin") drawWheel();
+      });
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      state.xp = 0;
+      state.masteredIds = [];
+      state.awardedSpeakIds = [];
+      saveState();
+      updateHUD();
+      renderVault();
+      showToast("Progress reset");
+    });
+
+    // ==========================================
+    // TAB 1: VOCABULARY VAULT & FLASHCARDS
+    // ==========================================
+    function getVaultFiltered() {
+      const q = state.vaultSearch.trim().toLowerCase();
+      return VOCAB.filter(item => {
+        if (state.vaultTopic !== "all" && item.topic !== state.vaultTopic) return false;
+        if (state.vaultLevel === "core" && item.level === "B1") return false;
+        if (state.vaultLevel === "B1" && item.level !== "B1") return false;
+        if (q) {
+          const hay = `${item.word} ${item.ua} ${item.ex} ${item.pos}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function toggleMastered(id, forceVal) {
+      const idx = state.masteredIds.indexOf(id);
+      const shouldMaster = forceVal !== undefined ? forceVal : idx === -1;
+      if (shouldMaster && idx === -1) {
+        state.masteredIds.push(id);
+        addXP(10, "Word Mastered");
+      } else if (!shouldMaster && idx !== -1) {
+        state.masteredIds.splice(idx, 1);
+        saveState();
+        updateHUD();
+      }
+      renderVault();
+    }
+
+    function renderVault() {
+      renderTopicPills("vaultTopicPills", state.vaultTopic, (t) => {
+        state.vaultTopic = t;
+        state.fcIndex = 0;
+        state.fcOrder = [];
+        renderVault();
+      });
+
+      const items = getVaultFiltered();
+      const listEl = document.getElementById("vocabListContainer");
+      const flashEl = document.getElementById("flashcardContainer");
+
+      if (state.vaultView === "list") {
+        listEl.style.display = "grid";
+        flashEl.style.display = "none";
+
+        if (items.length === 0) {
+          listEl.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No words match your current filter. Try clearing the search box!</div>`;
+          return;
+        }
+
+        listEl.innerHTML = items.map(item => {
+          const isM = state.masteredIds.includes(item.id);
+          return `
+            <article class="vocab-card ${isM ? "is-mastered" : ""}">
+              <div class="vocab-top">
+                <div>
+                  <div class="vocab-word">${escapeHtml(item.word)}</div>
+                </div>
+                <div class="badges">
+                  <span class="badge badge-pos">${escapeHtml(item.pos)}</span>
+                  <span class="badge ${levelBadgeClass(item.level)}">${item.level}</span>
+                </div>
+              </div>
+              <div class="vocab-ua">${escapeHtml(item.ua)}</div>
+              <div class="vocab-example">“${escapeHtml(item.ex)}”</div>
+              <div class="vocab-footer">
+                <span>${escapeHtml(topicName(item.topic))}</span>
+                <button class="master-toggle ${isM ? "mastered" : ""}" data-id="${item.id}">
+                  ${isM ? "✓ Mastered" : "Mark Mastered"}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll(".master-toggle").forEach(btn => {
+          btn.addEventListener("click", () => toggleMastered(Number(btn.dataset.id)));
+        });
+      } else {
+        listEl.style.display = "none";
+        flashEl.style.display = "flex";
+
+        if (items.length === 0) {
+          document.getElementById("fcCounter").textContent = "0 cards";
+          document.getElementById("fcWord").textContent = "No matching cards";
+          document.getElementById("fcExample").textContent = "Adjust your filters above.";
+          document.getElementById("fcUa").textContent = "—";
+          return;
+        }
+
+        if (state.fcOrder.length !== items.length) {
+          state.fcOrder = items.map((_, i) => i);
+          state.fcIndex = 0;
+        }
+        if (state.fcIndex >= items.length) state.fcIndex = 0;
+        if (state.fcIndex < 0) state.fcIndex = items.length - 1;
+
+        const current = items[state.fcOrder[state.fcIndex]];
+        const isM = state.masteredIds.includes(current.id);
+        document.getElementById("fcCard").classList.remove("flipped");
+        document.getElementById("fcCounter").textContent = `Card ${state.fcIndex + 1} of ${items.length} ${isM ? "• ✅ Mastered" : ""}`;
+        const badgeHtml = `
+          <span class="badge badge-pos">${escapeHtml(current.pos)}</span>
+          <span class="badge ${levelBadgeClass(current.level)}">${current.level}</span>
+        `;
+        document.getElementById("fcFrontBadges").innerHTML = badgeHtml;
+        document.getElementById("fcBackBadges").innerHTML = badgeHtml;
+        document.getElementById("fcWord").textContent = current.word;
+        document.getElementById("fcExample").textContent = `“${current.ex}”`;
+        document.getElementById("fcUa").textContent = current.ua;
+        document.getElementById("fcBackWord").textContent = current.word;
+      }
+    }
+
+    document.getElementById("viewListBtn").addEventListener("click", () => {
+      state.vaultView = "list";
+      document.getElementById("viewListBtn").classList.add("active");
+      document.getElementById("viewFlashBtn").classList.remove("active");
+      renderVault();
+    });
+
+    document.getElementById("viewFlashBtn").addEventListener("click", () => {
+      state.vaultView = "flashcards";
+      document.getElementById("viewFlashBtn").classList.add("active");
+      document.getElementById("viewListBtn").classList.remove("active");
+      renderVault();
+    });
+
+    document.getElementById("vaultLevelFilter").querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.vaultLevel = btn.dataset.level;
+        state.fcOrder = [];
+        state.fcIndex = 0;
+        document.getElementById("vaultLevelFilter").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderVault();
+      });
+    });
+
+    document.getElementById("vocabSearch").addEventListener("input", (e) => {
+      state.vaultSearch = e.target.value;
+      state.fcOrder = [];
+      state.fcIndex = 0;
+      renderVault();
+    });
+
+    document.getElementById("fcScene").addEventListener("click", () => {
+      document.getElementById("fcCard").classList.toggle("flipped");
+    });
+
+    document.getElementById("fcPrevBtn").addEventListener("click", () => {
+      state.fcIndex--;
+      renderVault();
+    });
+
+    document.getElementById("fcNextBtn").addEventListener("click", () => {
+      state.fcIndex++;
+      renderVault();
+    });
+
+    document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+      const items = getVaultFiltered();
+      state.fcOrder = shuffleArr(items.map((_, i) => i));
+      state.fcIndex = 0;
+      renderVault();
+      showToast("Flashcards shuffled");
+    });
+
+    document.getElementById("fcMasteredBtn").addEventListener("click", () => {
+      const items = getVaultFiltered();
+      if (!items.length) return;
+      const current = items[state.fcOrder[state.fcIndex]];
+      toggleMastered(current.id, true);
+      state.fcIndex++;
+      renderVault();
+    });
+
+    document.getElementById("fcLearningBtn").addEventListener("click", () => {
+      const items = getVaultFiltered();
+      if (!items.length) return;
+      const current = items[state.fcOrder[state.fcIndex]];
+      toggleMastered(current.id, false);
+      state.fcIndex++;
+      renderVault();
+    });
+
+    // ==========================================
+    // TAB 2: SPIN & SPEAK
+    // ==========================================
+    let wheelAngle = 0;
+    let isSpinning = false;
+    let wheelSlices = [];
+    const WHEEL_COLORS = ["#7c3aed", "#0891b2", "#059669", "#d97706", "#db2777", "#4f46e5", "#0d9488", "#e11d48"];
+
+    function getSpinPool() {
+      return VOCAB.filter(item => {
+        if (state.spinTopic !== "all" && item.topic !== state.spinTopic) return false;
+        if (!state.spinIncludeB1 && item.level === "B1") return false;
+        return true;
+      });
+    }
+
+    function updateSpinControls() {
+      renderTopicPills("spinTopicPills", state.spinTopic, (t) => {
+        state.spinTopic = t;
+        updateSpinControls();
+      });
+      const pool = getSpinPool();
+      document.getElementById("spinPoolCount").textContent = `${pool.length} words in wheel pool`;
+      wheelSlices = shuffleArr(pool).slice(0, 10);
+      drawWheel();
+    }
+
+    function drawWheel() {
+      const canvas = document.getElementById("wheelCanvas");
+      const ctx = canvas.getContext("2d");
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = cx - 8;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const n = wheelSlices.length || 1;
+      const arc = (Math.PI * 2) / n;
+
+      for (let i = 0; i < n; i++) {
+        const start = wheelAngle + i * arc;
+        const end = start + arc;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#0f172a";
+        ctx.stroke();
+
+        // Text
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + arc / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 13px system-ui, sans-serif";
+        const label = wheelSlices[i] ? wheelSlices[i].word : "Empty";
+        const shortLabel = label.length > 15 ? label.slice(0, 14) + "…" : label;
+        ctx.fillText(shortLabel, r - 16, 5);
+        ctx.restore();
+      }
+
+      // Center hub
+      ctx.beginPath();
+      ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+      ctx.fillStyle = "#0f172a";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#f8fafc";
+      ctx.stroke();
+    }
+
+    document.getElementById("spinIncludeB1").addEventListener("change", (e) => {
+      state.spinIncludeB1 = e.target.checked;
+      updateSpinControls();
+    });
+
+    document.getElementById("spinBtn").addEventListener("click", () => {
+      if (isSpinning) return;
+      const pool = getSpinPool();
+      if (!pool.length) return;
+      wheelSlices = shuffleArr(pool).slice(0, Math.min(10, pool.length));
+      isSpinning = true;
+      document.getElementById("spinBtn").disabled = true;
+
+      const extraSpins = (Math.PI * 2) * (5 + Math.random() * 3);
+      const startAngle = wheelAngle;
+      const targetAngle = startAngle + extraSpins;
+      const duration = 2600;
+      const startTime = performance.now();
+
+      function animate(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        wheelAngle = startAngle + (targetAngle - startAngle) * eased;
+        drawWheel();
+        if (t < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          isSpinning = false;
+          document.getElementById("spinBtn").disabled = false;
+          // Pointer is at top (-PI/2)
+          const n = wheelSlices.length;
+          const arc = (Math.PI * 2) / n;
+          const norm = ((-Math.PI / 2 - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          const idx = Math.floor(norm / arc) % n;
+          showSpinResult(wheelSlices[idx]);
+        }
+      }
+      requestAnimationFrame(animate);
+    });
+
+    function showSpinResult(item) {
+      state.currentSpinItem = item;
+      document.getElementById("spinBadges").innerHTML = `
+        <span class="badge badge-pos">${escapeHtml(item.pos)}</span>
+        <span class="badge ${levelBadgeClass(item.level)}">${item.level}</span>
+      `;
+      document.getElementById("spinTopicTag").textContent = topicName(item.topic);
+      document.getElementById("spinWord").textContent = item.word;
+      document.getElementById("spinUaText").style.display = "none";
+      document.getElementById("spinUaText").textContent = item.ua;
+      document.getElementById("spinRevealUaBtn").style.display = "inline-flex";
+      document.getElementById("spinExample").textContent = `“${item.ex}”`;
+      document.getElementById("spinPrompt").textContent = item.prompt;
+      document.getElementById("spinCompleteBtn").disabled = false;
+      resetSpeakingTimer();
+    }
+
+    document.getElementById("spinRevealUaBtn").addEventListener("click", () => {
+      document.getElementById("spinUaText").style.display = "block";
+      document.getElementById("spinRevealUaBtn").style.display = "none";
+    });
+
+    document.getElementById("spinCompleteBtn").addEventListener("click", () => {
+      if (!state.currentSpinItem) return;
+      addXP(15, "Speaking Challenge");
+      document.getElementById("spinCompleteBtn").disabled = true;
+    });
+
+    // Speaking Timer (45s, no audio)
+    let timerSeconds = 45;
+    let timerInterval = null;
+
+    function renderTimer() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+
+    function resetSpeakingTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 45;
+      document.getElementById("timerStartBtn").textContent = "Start";
+      renderTimer();
+    }
+
+    document.getElementById("timerStartBtn").addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById("timerStartBtn").textContent = "Resume";
+      } else {
+        if (timerSeconds === 0) timerSeconds = 45;
+        document.getElementById("timerStartBtn").textContent = "Pause";
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          renderTimer();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById("timerStartBtn").textContent = "Done!";
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById("timerResetBtn").addEventListener("click", resetSpeakingTimer);
+
+    // ==========================================
+    // TAB 3: MATCH & CONNECT
+    // ==========================================
+    let matchPairs = [];
+    let selectedLeftId = null;
+    let selectedRightId = null;
+    let matchedIds = new Set();
+    let matchMistakes = 0;
+
+    function startMatchRound() {
+      renderTopicPills("matchTopicPills", state.matchTopic, (t) => {
+        state.matchTopic = t;
+        startMatchRound();
+      });
+
+      const pool = state.matchTopic === "all" ? VOCAB : VOCAB.filter(v => v.topic === state.matchTopic);
+      matchPairs = shuffleArr(pool).slice(0, 6);
+      selectedLeftId = null;
+      selectedRightId = null;
+      matchedIds = new Set();
+      matchMistakes = 0;
+      document.getElementById("matchBonusMsg").textContent = "";
+      renderMatchBoard();
+    }
+
+    function renderMatchBoard() {
+      document.getElementById("matchStatus").textContent = `Matched: ${matchedIds.size} / ${matchPairs.length} • Mistakes: ${matchMistakes}`;
+      const leftCol = document.getElementById("matchLeftCol");
+      const rightCol = document.getElementById("matchRightCol");
+
+      // Preserve order within a round by storing shuffled right order on first render
+      if (!renderMatchBoard.rightOrder || renderMatchBoard.roundRef !== matchPairs) {
+        renderMatchBoard.rightOrder = shuffleArr(matchPairs);
+        renderMatchBoard.roundRef = matchPairs;
+      }
+
+      leftCol.innerHTML = matchPairs.map(p => {
+        const isM = matchedIds.has(p.id);
+        const isSel = selectedLeftId === p.id;
+        return `<button class="match-item ${isM ? "matched" : ""} ${isSel ? "selected" : ""}" data-side="left" data-id="${p.id}" ${isM ? "disabled" : ""}>
+          <span>${escapeHtml(p.word)}</span>
+          <span class="badge ${levelBadgeClass(p.level)}">${p.level}</span>
+        </button>`;
+      }).join("");
+
+      rightCol.innerHTML = renderMatchBoard.rightOrder.map(p => {
+        const isM = matchedIds.has(p.id);
+        const isSel = selectedRightId === p.id;
+        return `<button class="match-item ${isM ? "matched" : ""} ${isSel ? "selected" : ""}" data-side="right" data-id="${p.id}" ${isM ? "disabled" : ""}>
+          <span>${escapeHtml(p.ua)}</span>
+        </button>`;
+      }).join("");
+
+      document.querySelectorAll(".match-item").forEach(btn => {
+        btn.addEventListener("click", () => handleMatchClick(btn.dataset.side, Number(btn.dataset.id), btn));
+      });
+    }
+
+    function handleMatchClick(side, id, btnEl) {
+      if (side === "left") {
+        selectedLeftId = selectedLeftId === id ? null : id;
+      } else {
+        selectedRightId = selectedRightId === id ? null : id;
+      }
+
+      if (selectedLeftId !== null && selectedRightId !== null) {
+        if (selectedLeftId === selectedRightId) {
+          matchedIds.add(selectedLeftId);
+          selectedLeftId = null;
+          selectedRightId = null;
+          addXP(10, "Pair Matched");
+          if (matchedIds.size === matchPairs.length) {
+            const bonus = matchMistakes === 0 ? 20 : 10;
+            addXP(bonus, matchMistakes === 0 ? "Perfect Round Bonus" : "Round Clear");
+            document.getElementById("matchBonusMsg").textContent = `🎉 Round Complete! +${bonus} Bonus XP`;
+          }
+          renderMatchBoard();
+        } else {
+          matchMistakes++;
+          const lBtn = document.querySelector(`.match-item[data-side="left"][data-id="${selectedLeftId}"]`);
+          const rBtn = document.querySelector(`.match-item[data-side="right"][data-id="${selectedRightId}"]`);
+          if (lBtn) lBtn.classList.add("wrong");
+          if (rBtn) rBtn.classList.add("wrong");
+          selectedLeftId = null;
+          selectedRightId = null;
+          setTimeout(renderMatchBoard, 420);
+        }
+      } else {
+        renderMatchBoard();
+      }
+    }
+
+    document.getElementById("matchNewRoundBtn").addEventListener("click", startMatchRound);
+
+    // ==========================================
+    // TAB 4: CONTEXT & FILL-IN-THE-BLANK
+    // ==========================================
+    let ctxQuestions = [];
+    let ctxIdx = 0;
+    let ctxAnswered = false;
+
+    function buildBlankSentence(item) {
+      const cleanWord = item.word.replace(/^to\s+/i, "");
+      const escaped = cleanWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      // Try exact or root match in example sentence
+      const regex = new RegExp(`\\b(${escaped}\\w*)\\b`, "i");
+      if (regex.test(item.ex)) {
+        return item.ex.replace(regex, `<span class="blank-slot">______</span>`);
+      }
+      // Fallback: blank out first matching token of length >= 4
+      const tokens = cleanWord.split(" ").filter(t => t.length >= 4);
+      for (const tok of tokens) {
+        const r2 = new RegExp(`\\b(${tok.slice(0, 4)}\\w*)\\b`, "i");
+        if (r2.test(item.ex)) {
+          return item.ex.replace(r2, `<span class="blank-slot">______</span>`);
+        }
+      }
+      return `${item.ex} <br><span style="font-size: 14px; color: var(--text-muted);">(Pick the matching word: <span class="blank-slot">______</span>)</span>`;
+    }
+
+    function startContextSet() {
+      renderTopicPills("ctxTopicPills", state.ctxTopic, (t) => {
+        state.ctxTopic = t;
+        startContextSet();
+      });
+      const pool = state.ctxTopic === "all" ? VOCAB : VOCAB.filter(v => v.topic === state.ctxTopic);
+      ctxQuestions = shuffleArr(pool).slice(0, 8);
+      ctxIdx = 0;
+      renderContextQuestion();
+    }
+
+    function renderContextQuestion() {
+      ctxAnswered = false;
+      const item = ctxQuestions[ctxIdx];
+      document.getElementById("ctxProgress").textContent = `Sentence ${ctxIdx + 1} of ${ctxQuestions.length}`;
+      document.getElementById("ctxHintBox").style.display = "none";
+      document.getElementById("ctxHintBox").textContent = `Ukrainian meaning: ${item.ua}`;
+      document.getElementById("ctxHintBtn").style.display = "inline-flex";
+      document.getElementById("ctxSentence").innerHTML = buildBlankSentence(item);
+
+      const distractors = shuffleArr(VOCAB.filter(v => v.id !== item.id && v.pos === item.pos)).slice(0, 3);
+      const extra = distractors.length < 3 ? shuffleArr(VOCAB.filter(v => v.id !== item.id)).slice(0, 3 - distractors.length) : [];
+      const choices = shuffleArr([item, ...distractors, ...extra]);
+
+      const optEl = document.getElementById("ctxOptions");
+      optEl.innerHTML = choices.map(c =>
+        `<button class="option-btn" data-id="${c.id}">${escapeHtml(c.word)}</button>`
+      ).join("");
+
+      const fb = document.getElementById("ctxFeedback");
+      fb.className = "feedback-banner";
+      fb.textContent = "";
+      document.getElementById("ctxNextBtn").style.display = "none";
+
+      optEl.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (ctxAnswered) return;
+          ctxAnswered = true;
+          const chosenId = Number(btn.dataset.id);
+          const isRight = chosenId === item.id;
+          optEl.querySelectorAll(".option-btn").forEach(b => {
+            b.disabled = true;
+            if (Number(b.dataset.id) === item.id) b.classList.add("correct");
+          });
+          if (!isRight) btn.classList.add("wrong");
+
+          document.getElementById("ctxSentence").innerHTML = escapeHtml(item.ex);
+          fb.className = `feedback-banner show ${isRight ? "ok" : "err"}`;
+          fb.textContent = isRight
+            ? `✅ Spot on! "${item.word}" = ${item.ua}.`
+            : `❌ Not quite. The correct answer is "${item.word}" (${item.ua}).`;
+
+          if (isRight) addXP(10, "Context Match");
+          const nextBtn = document.getElementById("ctxNextBtn");
+          nextBtn.textContent = ctxIdx + 1 < ctxQuestions.length ? "Next Sentence →" : "Start New Set ↻";
+          nextBtn.style.display = "inline-flex";
+        });
+      });
+    }
+
+    document.getElementById("ctxHintBtn").addEventListener("click", () => {
+      document.getElementById("ctxHintBox").style.display = "block";
+      document.getElementById("ctxHintBtn").style.display = "none";
+    });
+
+    document.getElementById("ctxNextBtn").addEventListener("click", () => {
+      if (ctxIdx + 1 < ctxQuestions.length) {
+        ctxIdx++;
+        renderContextQuestion();
+      } else {
+        startContextSet();
+      }
+    });
+
+    document.getElementById("ctxNewSetBtn").addEventListener("click", startContextSet);
+
+    // ==========================================
+    // TAB 5: BOSS QUIZ
+    // ==========================================
+    let quizQuestions = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizResults = [];
+    let quizAnswered = false;
+
+    function startBossQuiz() {
+      renderTopicPills("quizTopicPills", state.quizTopic, (t) => {
+        state.quizTopic = t;
+        startBossQuiz();
+      });
+
+      const pool = state.quizTopic === "all" ? VOCAB : VOCAB.filter(v => v.topic === state.quizTopic);
+      quizQuestions = shuffleArr(pool).slice(0, 10).map((item, i) => ({
+        item,
+        mode: i % 2 === 0 ? "en2ua" : "ua2en"
+      }));
+      quizIdx = 0;
+      quizScore = 0;
+      quizResults = new Array(quizQuestions.length).fill(null);
+
+      document.getElementById("quizBody").style.display = "block";
+      document.getElementById("quizSummary").style.display = "none";
+      renderQuizQuestion();
+    }
+
+    function renderQuizDots() {
+      document.getElementById("quizDots").innerHTML = quizResults.map((res, i) => {
+        let cls = "q-dot";
+        if (res === true) cls += " ok";
+        else if (res === false) cls += " err";
+        else if (i === quizIdx) cls += " current";
+        return `<span class="${cls}"></span>`;
+      }).join("");
+      document.getElementById("quizScoreLabel").textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      renderQuizDots();
+      const q = quizQuestions[quizIdx];
+      const item = q.item;
+
+      document.getElementById("quizDirection").textContent = q.mode === "en2ua" ? "Choose the Ukrainian translation" : "Choose the English word or phrase";
+      document.getElementById("quizPrompt").textContent = q.mode === "en2ua" ? item.word : item.ua;
+      document.getElementById("quizBadges").innerHTML = `
+        <span class="badge badge-pos">${escapeHtml(item.pos)}</span>
+        <span class="badge ${levelBadgeClass(item.level)}">${item.level}</span>
+      `;
+
+      const distractors = shuffleArr(VOCAB.filter(v => v.id !== item.id)).slice(0, 3);
+      const choices = shuffleArr([item, ...distractors]);
+
+      const optEl = document.getElementById("quizOptions");
+      optEl.innerHTML = choices.map(c =>
+        `<button class="option-btn" data-id="${c.id}">${escapeHtml(q.mode === "en2ua" ? c.ua : c.word)}</button>`
+      ).join("");
+
+      const fb = document.getElementById("quizFeedback");
+      fb.className = "feedback-banner";
+      fb.textContent = "";
+      document.getElementById("quizNextBtn").style.display = "none";
+
+      optEl.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const chosenId = Number(btn.dataset.id);
+          const isRight = chosenId === item.id;
+          quizResults[quizIdx] = isRight;
+          if (isRight) {
+            quizScore++;
+            addXP(15, "Quiz Correct");
+          }
+
+          optEl.querySelectorAll(".option-btn").forEach(b => {
+            b.disabled = true;
+            if (Number(b.dataset.id) === item.id) b.classList.add("correct");
+          });
+          if (!isRight) btn.classList.add("wrong");
+
+          renderQuizDots();
+          fb.className = `feedback-banner show ${isRight ? "ok" : "err"}`;
+          fb.textContent = isRight
+            ? `✅ Correct! Example: “${item.ex}”`
+            : `❌ Answer: ${item.word} — ${item.ua}. Example: “${item.ex}”`;
+
+          const nextBtn = document.getElementById("quizNextBtn");
+          nextBtn.textContent = quizIdx + 1 < quizQuestions.length ? "Next Question →" : "See Final Score 🏆";
+          nextBtn.style.display = "inline-flex";
+        });
+      });
+    }
+
+    document.getElementById("quizNextBtn").addEventListener("click", () => {
+      if (quizIdx + 1 < quizQuestions.length) {
+        quizIdx++;
+        renderQuizQuestion();
+      } else {
+        document.getElementById("quizBody").style.display = "none";
+        document.getElementById("quizSummary").style.display = "block";
+        const pct = Math.round((quizScore / quizQuestions.length) * 100);
+        document.getElementById("quizFinalTitle").textContent = pct >= 80 ? "Amazing Result! 🌟" : pct >= 50 ? "Great Effort! 💪" : "Keep Practicing! 🚀";
+        document.getElementById("quizFinalStats").textContent = `You scored ${quizScore} out of ${quizQuestions.length} (${pct}%).`;
+      }
+    });
+
+    document.getElementById("quizRestartBtn").addEventListener("click", startBossQuiz);
+    document.getElementById("quizPlayAgainBtn").addEventListener("click", startBossQuiz);
+
+    // Initialize App
+    loadState();
+    updateHUD();
+    renderVault();
+    updateSpinControls();
+    startMatchRound();
+    startContextSet();
+    startBossQuiz();
+  </script>
+</body>
+</html>
